@@ -1,0 +1,32 @@
+name: update-ipranges
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'   # every Monday 02:00 UTC
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+
+      - name: Clone korea-ip-ranges
+        run: git clone --depth=1 https://github.com/nikescar/korea-ip-ranges reference/korea-ip-ranges
+
+      - name: Generate table.go
+        run: go run ./tools/gen/ -src reference/korea-ip-ranges/korea -out table.go
+
+      - name: Commit if changed
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git add table.go
+          git diff --cached --quiet || git commit -m "chore: update IP ranges table"
+          git push
