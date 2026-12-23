@@ -77,7 +77,7 @@ fmt.Println(info.ProviderSlug) // e.g. "nbp-net"
 | Group | Examples |
 |---|---|
 | `Telecom` | KT, SK Broadband, LG Uplus |
-| `Cloud/IDC` | Naver Cloud, NHN Cloud, Cafe24, Gabia, KINX |
+| `Cloud/IDC` | Naver Cloud, NHN Cloud, Google Cloud Korea (구글클라우드코리아(유)), Cafe24, Gabia, KINX |
 | `Cable` | LG HelloVision, D'Live, CMB, JCN |
 | `Enterprise` | Shinsegae I&C, Lotte Innovate, Koscom |
 | `Public` | KISTI, KERIS, NIA |
