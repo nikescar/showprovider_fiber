@@ -7,12 +7,12 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 func newApp(cfg Config) *fiber.App {
-	app := fiber.New(fiber.Config{DisableStartupMessage: true})
-	app.Get("/", New(cfg), func(c *fiber.Ctx) error {
+	app := fiber.New()
+	app.Get("/", New(cfg), func(c fiber.Ctx) error {
 		return c.SendStatus(fiber.StatusOK)
 	})
 	return app
@@ -51,7 +51,7 @@ func TestMiddleware_customHeader(t *testing.T) {
 func TestMiddleware_nextSkip(t *testing.T) {
 	app := newApp(Config{
 		Resolver: stubResolver{ip: "14.128.128.1"},
-		Next:     func(*fiber.Ctx) bool { return true },
+		Next:     func(fiber.Ctx) bool { return true },
 	})
 	req := httptest.NewRequest(http.MethodGet, "/", nil)
 	resp, err := app.Test(req)

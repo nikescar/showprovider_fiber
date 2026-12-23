@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 // Config configures the showprovider middleware.
@@ -16,7 +16,7 @@ type Config struct {
 	// Resolver overrides the external-IP source. Useful for testing.
 	Resolver ipResolver
 	// Next skips the middleware when it returns true.
-	Next func(*fiber.Ctx) bool
+	Next func(fiber.Ctx) bool
 }
 
 // DefaultConfig is the default Config.
@@ -71,7 +71,7 @@ func New(cfg ...Config) fiber.Handler {
 		return info, nil
 	}
 
-	return func(ctx *fiber.Ctx) error {
+	return func(ctx fiber.Ctx) error {
 		if c.Next != nil && c.Next(ctx) {
 			return ctx.Next()
 		}
